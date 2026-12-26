@@ -1,0 +1,59 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Clip Vault: try it here</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Figtree:wght@400;500;700&display=swap">
+<style>
+:root{--pink:#f9b4cf;--wine:#4b0c2a;--blue:#2546ee;--white:#fff;--butter:#ffe27a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--pink);color:var(--wine);font:500 19px/1.5 Figtree,sans-serif;overflow-x:hidden}
+h1,h2,.n{font-family:"Dela Gothic One",sans-serif;font-weight:400;line-height:1.02;margin:0;text-wrap:balance}
+button,a{font:inherit;color:inherit}
+::selection{background:var(--blue);color:#fff}
+:focus-visible{outline:4px solid var(--blue);outline-offset:3px}
+.bar{position:sticky;top:0;z-index:5;background:var(--wine);color:#fff;display:flex;justify-content:space-between;align-items:center;padding:9px clamp(16px,3vw,40px);font-size:16px}
+.bar b{display:inline-block;min-width:1.6em;text-align:center;background:var(--butter);color:var(--wine);border-radius:6px;padding:1px 8px}
+.bar a{text-underline-offset:4px}
+.pop{animation:pop .35s}@keyframes pop{40%{transform:scale(1.6) rotate(-8deg)}}
+.stage{display:grid;grid-template-columns:1.15fr 1fr;gap:clamp(24px,5vw,80px);padding:clamp(36px,6vw,90px) clamp(16px,5vw,80px);min-height:calc(100svh - 46px);align-items:center}
+h1{font-size:clamp(46px,7.4vw,122px)}
+.stage p{max-width:42ch;font-size:clamp(18px,1.5vw,22px)}
+.btn{display:inline-block;background:var(--blue);color:#fff;border:0;text-decoration:none;font-weight:700;padding:17px 28px;border-radius:99px;cursor:pointer}
+.btn:hover{background:#1531c4}
+.pile{position:relative;height:min(560px,70svh)}
+.note{position:absolute;left:50%;top:50%;width:min(330px,76vw);min-height:150px;margin:-90px 0 0 calc(min(330px,76vw)/-2);background:#fff;padding:22px;border:0;text-align:left;font-size:21px;line-height:1.3;overflow-wrap:anywhere;cursor:pointer;box-shadow:0 2px 0 #0002;transform:translate(var(--x),var(--y)) rotate(var(--r))}
+.note.new{animation:land .4s cubic-bezier(.2,1.3,.5,1)}
+.note small{position:absolute;right:16px;bottom:12px;font-size:17px;font-weight:700;color:var(--blue)}
+.note:nth-child(3n+2){background:var(--butter)}.note:nth-child(5n+4){background:#cfe0ff}
+@keyframes land{from{transform:translate(var(--x),-420px) rotate(20deg)}}
+.lines{background:var(--blue);color:#fff;padding:clamp(60px,9vw,130px) clamp(16px,5vw,80px)}
+.lines h2,.buyit h2{font-size:clamp(34px,5vw,76px);max-width:15ch}
+.lines ul{list-style:none;padding:0;margin:44px 0 0}
+.lines li{display:grid;grid-template-columns:1fr auto;gap:20px;align-items:center;padding:18px 0;border-top:2px solid #ffffff55;font-size:clamp(20px,2.2vw,31px);line-height:1.25}
+.lines button{background:#fff;color:var(--blue);border:0;border-radius:99px;font-size:17px;font-weight:700;padding:11px 20px;cursor:pointer}
+.buyit{padding:clamp(60px,9vw,130px) clamp(16px,5vw,80px);display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:end}
+.n{font-size:clamp(100px,19vw,290px);line-height:.8;color:var(--blue)}
+@media(max-width:800px){.stage,.buyit{grid-template-columns:1fr}.pile{height:390px}.lines li{grid-template-columns:1fr}.lines button{justify-self:start}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style></head><body>
+<div class="bar"><span>Clip Vault <b id="n" aria-live="polite">0</b> copied on this page</span><a href="#buy">Buy for $19</a></div>
+<main><section class="stage"><div><h1>Copy this. Now copy something else.</h1><p>Your Mac just forgot the first one. Clip Vault remembers both. Select any words on this page and press ⌘C to see them land in the pile.</p><a class="btn" href="#buy">Buy for $19</a></div>
+<div class="pile" id="pile" aria-label="Copied items"></div></section>
+<section class="lines"><h2>Copy the good bits.</h2><ul>
+<li>It keeps every text, link and image, with no limit.<button>Copy</button></li>
+<li>It counts how many times you've copied each one.<button>Copy</button></li>
+<li>It's encrypted and opens with your Touch ID or password.<button>Copy</button></li>
+<li>It has no internet code, so nothing leaves your Mac.<button>Copy</button></li></ul></section>
+<section class="buyit" id="buy"><div class="n">$19</div><div><h2>Pay once. Lose nothing you copy.</h2><p>Your download starts after checkout. Needs an Apple silicon Mac with macOS 14 or later.</p><button class="btn" data-checkout>Buy Clip Vault</button></div></section></main>
+<script>
+// Counts copies made on this page only. Nothing is sent anywhere.
+const pile=document.getElementById('pile'),n=document.getElementById('n'),seen=new Map();let total=0,z=1;
+function add(text,real=true){text=text.trim();if(!text)return;
+let e=seen.get(text);if(e){e.c++;e.el.remove()}else{e={c:1,el:document.createElement('button')};e.el.className='note';e.t=document.createElement('span');e.k=document.createElement('small');e.el.append(e.t,e.k);seen.set(text,e);
+e.t.textContent=text.length>110?text.slice(0,110)+'…':text;const i=seen.size,s=pile.clientWidth/560;e.el.style.cssText=`--x:${(((i*83)%190)-95)*s}px;--y:${((i*67)%230)-115}px;--r:${((i*37)%19)-9}deg`;e.el.onclick=()=>copy(text)}
+e.k.textContent=e.c+'×';e.el.className=real?'note new':'note';e.el.style.zIndex=++z;pile.append(e.el);
+if(real){n.textContent=++total;n.classList.remove('pop');void n.offsetWidth;n.classList.add('pop')}}
+async function copy(t){try{await navigator.clipboard.writeText(t)}catch{}add(t)}
+document.addEventListener('copy',()=>add(String(getSelection())));
+document.querySelectorAll('.lines button').forEach(b=>b.onclick=()=>copy(b.parentElement.firstChild.textContent));
+["Kind regards,","18 Harbour Road","git status","Your first copy goes on top"].forEach(t=>add(t,false));
+document.querySelector('[data-checkout]').onclick=e=>e.target.textContent='Checkout opens here';
+</script></body></html>

@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Clip Vault: a clipboard history for your Mac that counts</title>
+<meta name="description" content="Clip Vault saves what you copy on your Mac, counts how often you copy it, and keeps it encrypted for you alone. Free, and works offline.">
+<meta property="og:title" content="Clip Vault for Mac">
+<meta property="og:description" content="Copy this. Now copy something else. Clip Vault keeps both. Free, and works offline.">
+<meta name="theme-color" content="#4b0c2a">
+<link rel="icon" href="favicon.svg">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Figtree:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="bar">
+  <span>Clip Vault <b id="count" aria-live="polite">0</b> <span class="wide">copied on this page</span></span>
+  <nav aria-label="Main"><a class="wide" href="#app">The app</a><a class="wide" href="#private">Privacy</a><a class="wide" href="#questions">Questions</a><a class="pay" href="ClipVault.zip" download>Download free</a></nav>
+</header>
+<main>
+  <section class="hero">
+    <div>
+      <h1>Copy this. Now copy something else.</h1>
+      <p class="mac">Normally the second copy replaces the first. Clip Vault keeps both. Select any words on this page and press ⌘C to see them land in the pile.</p>
+      <p class="touch">Normally the second copy replaces the first. Clip Vault for Mac keeps both. Tap a note to copy it and watch its count go up.</p>
+      <a class="btn" href="ClipVault.zip" download>Download free for Mac</a>
+      <p class="offline">Works offline. No internet required.</p>
+    </div>
+    <div class="pile" id="pile" role="group" aria-label="Copied items. Choose one to copy it again."></div>
+  </section>
+
+  <section class="lines">
+    <h2>Copy the good bits.</h2>
+    <ul id="lines">
+      <li><span>It keeps every text, link and image, with no limit.</span><button>Copy</button></li>
+      <li><span>It counts how many times you've copied each one.</span><button>Copy</button></li>
+      <li><span>It puts any old copy back on your clipboard in one click.</span><button>Copy</button></li>
+      <li><span>It brings your formatting back too.</span><button>Copy</button></li>
+    </ul>
+  </section>
+
+  <section class="app" id="app">
+    <div>
+      <h2>You've been using it since the top of the page.</h2>
+      <p>This is a working model of the Clip Vault window, holding what you copied here. The real one opens from your menu bar and holds what you copy in every app.</p>
+      <p>Search it, sort by most copied, or click an item to copy it again.</p>
+    </div>
+    <div class="win" role="group" aria-label="Model of the Clip Vault window">
+      <div class="tools">
+        <input id="search" type="search" placeholder="Search your copies" aria-label="Search your copies">
+        <div class="tabs"><button data-sort="recent" aria-pressed="true">Recent</button><button data-sort="most" aria-pressed="false">Most copied</button></div>
+      </div>
+      <div class="items" id="items"></div>
+    </div>
+  </section>
+
+  <section class="private" id="private">
+    <h2>What you copy is nobody else's business.</h2>
+    <dl>
+      <div><dt>It's encrypted</dt><dd>Your history is scrambled on your Mac, and the key is kept in your Mac's Keychain.</dd></div>
+      <div><dt>It opens for you</dt><dd>Use Touch ID or your Mac password. It locks again when your screen does.</dd></div>
+      <div><dt>It works offline</dt><dd>No internet required. The app never connects, so there's no account, no cloud and no tracking.</dd></div>
+      <div><dt>It skips passwords</dt><dd>Copies your password manager marks as private are counted, but never saved.</dd></div>
+    </dl>
+  </section>
+
+  <section class="faq" id="questions">
+    <h2>Before you download</h2>
+    <div>
+      <details><summary>Which Macs does it run on?</summary><p>Macs with Apple silicon (M1 or newer) running macOS 14 or later. It doesn't run on Intel Macs, iPhones or iPads.</p></details>
+      <details><summary>Does it need the internet?</summary><p>Only to download it. After that, Clip Vault works completely offline, and everything you copy stays on your Mac.</p></details>
+      <details><summary>Doesn't my Mac already have a clipboard history?</summary><p>Recent versions of macOS can show your latest copies in Spotlight for a limited time. Clip Vault keeps them until you delete them, counts each one, lets you pin favorites, and locks the list behind Touch ID.</p></details>
+      <details><summary>Does it save files I copy?</summary><p>It remembers which files you copied and where they are, not what's inside them. If you delete the original file, Clip Vault can't bring it back.</p></details>
+      <details><summary>Can it get back things I copied before installing it?</summary><p>No. It starts saving when you first open it, and it only saves while it's running. You can set it to open when you log in.</p></details>
+      <details><summary>How do I install it?</summary><p>Open the downloaded file and drag Clip Vault into your Applications folder. The first time you open it, your Mac will say it can't check the app, because it isn't registered with Apple yet. Close that message, go to System Settings, then Privacy &amp; Security, scroll down and choose Open Anyway. After that, look for the clipboard icon in your menu bar. If your Mac asks whether it can read your clipboard, allow it. You can change this later in System Settings, under Privacy &amp; Security, Paste from Other Apps.</p></details>
+      <details><summary>Does this page save what I copy?</summary><p>No. The demo only sees what you copy on this page, sends it nowhere, and forgets it when you close or reload the page.</p></details>
+    </div>
+  </section>
+
+  <section class="get" id="download">
+    <div class="free">Free</div>
+    <div>
+      <h2>Keep what you copy. Keep your money.</h2>
+      <p>No price, no account, no ads and no internet required.</p>
+      <a class="btn" href="ClipVault.zip" download>Download free for Mac</a>
+      <p class="small">Needs a Mac with Apple silicon and macOS 14 or later.</p>
+    </div>
+  </section>
+</main>
+<script src="site.js"></script>
+</body>
+</html>

@@ -1,0 +1,56 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Clip Vault: one day</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@300;400;500;600&display=swap">
+<style>
+:root{--sky:#cfe6f7;--ink:#14264a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--sky);color:var(--ink);font:400 20px/1.5 "Albert Sans",sans-serif}
+h1,h2{font-weight:300;letter-spacing:-.035em;line-height:1.02;margin:0;text-wrap:balance}
+h1{font-size:clamp(48px,7vw,112px)}h2{font-size:clamp(34px,4vw,60px)}
+a,button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+header{position:fixed;inset:0 0 auto;z-index:4;display:flex;justify-content:space-between;align-items:center;padding:16px clamp(20px,5vw,80px);font-weight:500}
+.buy{display:inline-block;background:var(--ink);color:var(--sky);text-decoration:none;border:0;border-radius:12px;padding:13px 22px;font-weight:600;cursor:pointer}
+.day{display:grid;grid-template-columns:1fr minmax(320px,430px);gap:clamp(30px,8vw,140px);padding:0 clamp(20px,7vw,120px)}
+.m{min-height:92svh;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:20px}
+.m:first-child{min-height:100svh}
+.m p{margin:0;max-width:38ch}
+time{font-size:22px;font-weight:500;font-variant-numeric:tabular-nums}
+.hold{position:sticky;top:0;height:100svh;display:flex;align-items:center}
+.win{width:100%;height:min(600px,78svh);background:#fbfcfe;color:#1c2333;border-radius:16px;box-shadow:0 40px 90px -30px #0a163a80,0 0 0 1px #0a163a1a;overflow:hidden;font-size:15px;line-height:1.35;display:flex;flex-direction:column}
+.stats{display:flex;justify-content:space-between;padding:20px 20px 16px;border-bottom:1px solid #e3e8f0}
+.stats b{display:block;font-size:32px;font-weight:600;line-height:1.1;font-variant-numeric:tabular-nums}
+.stats span,.it small{color:#5c667b}
+.list{flex:1;overflow:hidden;padding:8px}
+.it{display:flex;justify-content:space-between;gap:14px;padding:11px 12px;align-items:center}
+.it small{display:block;font-size:13px}.it b{color:#2a5bd7;font-weight:600}
+.it.new{animation:in .45s}@keyframes in{from{opacity:0;margin-top:-54px}}
+.end{min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:24px;padding:40px 20px}
+.end h2{font-size:clamp(46px,7vw,110px);max-width:12ch}.end p{margin:0;max-width:46ch}
+@media(max-width:800px){.day{display:block}.hold{height:auto;top:84px;z-index:2;display:block}.win{height:286px}.day{display:flex;flex-direction:column-reverse;justify-content:flex-end}.m{min-height:74svh;justify-content:flex-end;padding-bottom:30px}.m:first-child{min-height:calc(100svh - 374px);justify-content:center;padding-top:30px}.hold{margin-top:84px}.stats{padding:14px 16px 10px}}
+@media(prefers-reduced-motion:reduce){.it.new{animation:none}}
+</style></head><body>
+<header><span>Clip Vault</span><a class="buy" href="#buy">Buy for $19</a></header>
+<main><div class="day"><div>
+<section class="m" data-s="0"><h1>A whole day of copying, still here tonight.</h1><p>Clip Vault lives in your Mac's menu bar and keeps what you copy. Scroll through a day with it.</p></section>
+<section class="m" data-s="1"><time>9:04</time><h2>You copy an address, then a link over it.</h2><p>Normally the address is gone. Here, both are saved.</p></section>
+<section class="m" data-s="2"><time>11:30</time><h2>The same command, for the seventh time.</h2><p>Repeats stay as one item with a count, so the things you use most are easy to find.</p></section>
+<section class="m" data-s="3"><time>15:15</time><h2>A screenshot and a file join the list.</h2><p>Text keeps its formatting. Images are kept whole. Files are remembered by where they are on your Mac.</p></section>
+<section class="m" data-s="4"><time>18:40</time><h2>You close the lid. It locks.</h2><p>Your history is encrypted and opens with Touch ID or your password. The app has no internet code, so none of it leaves your Mac.</p></section>
+</div><div class="hold"><div class="win" aria-label="Clip Vault window"><div class="stats"><div><b id="today">0</b><span>copied today</span></div><div><b id="saved">0</b><span>items saved</span></div></div><div class="list" id="list"></div></div></div></div>
+<section class="end" id="buy"><h2>Yours for $19, once.</h2><p>Your download starts after checkout. Needs an Apple silicon Mac with macOS 14 or later.</p><button class="buy" data-checkout>Buy Clip Vault</button></section></main>
+<script>
+const steps=[[["Good morning, team","Mail",1]],[["https://example.com/invoice","Safari",1],["Flat 4, 18 Harbour Road","Messages",1]],[["git status","Terminal",7],["Order 40718","Mail",2]],[["Budget 2027.pdf","Finder",1],["Image 1200 × 800","Preview",1]],[["Kind regards,","Mail",4]]];
+const sky=[[[207,230,247],[20,38,74]],[[190,222,250],[16,38,80]],[[255,232,176],[62,40,10]],[[250,178,140],[66,20,28]],[[36,40,92],[232,236,255]],[[18,22,58],[232,236,255]]];
+const list=document.getElementById('list');let cur=-1;
+function show(s){if(s===cur)return;const fresh=cur>=0&&s>cur;cur=s;let t=0,k=0;list.replaceChildren();
+for(let i=s;i>=0;i--)for(const [a,b,c] of steps[i]){t+=c;k++;const d=document.createElement('div');d.className='it'+(i===s&&fresh?' new':'');const l=document.createElement('div');l.textContent=a;const m=document.createElement('small');m.textContent=b;l.append(m);const n=document.createElement('b');n.textContent=c+'×';d.append(l,n);list.append(d)}
+today.textContent=t;saved.textContent=k}
+const today=document.getElementById('today'),saved=document.getElementById('saved'),ms=[...document.querySelectorAll('.m,.end')];
+function tick(){const mid=innerHeight/2;let i=0;ms.forEach((m,j)=>{if(m.getBoundingClientRect().top<mid)i=j});
+show(Math.min(i,4));const r=ms[i].getBoundingClientRect(),p=Math.max(0,Math.min(1,((mid-r.top)/r.height-.75)*4)),a=sky[i],b=sky[Math.min(i+1,5)];
+// Flip the ink at the halfway point so text never fades into the sky.
+const bg=a[0].map((v,q)=>Math.round(v+(b[0][q]-v)*p)),ink=p<.5?a[1]:b[1],st=document.documentElement.style;st.setProperty('--sky',`rgb(${bg})`);st.setProperty('--ink',`rgb(${ink})`)}
+addEventListener('scroll',tick,{passive:true});addEventListener('resize',tick);tick();
+document.querySelector('[data-checkout]').onclick=e=>e.target.textContent='Checkout opens here';
+</script></body></html>
